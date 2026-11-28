@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Django
+db.sqlite3
+
+# IDE
+.idea/
+.vscode/
+
+# 敏感信息
+.env
+*.password
+
+# 日志
+*.log
