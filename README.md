@@ -2,17 +2,19 @@
 
 ## 环境
 
-- MySQL 8.4.9
-- Workbench 连 127.0.0.1:3306
-- root 用户，密码自己装的时候设的
+- MySQL 8.4.9 Community Server（Workbench 里 SELECT VERSION() 查的）
+- 连接方式：Workbench 新建连接，Host 填 127.0.0.1，Port 3306，Username root
+- 数据库名：bookshop
 
 ## 怎么跑
 
-三个 SQL 文件在 Workbench 里分别打开执行：
+三个 SQL 文件在 Workbench 里按顺序打开执行：
 
 1. schema.sql —— 建库建表
 2. seed.sql —— 插数据
 3. queries.sql —— 跑查询
+
+schema.sql 和 seed.sql 只在空库上跑一次，重复跑会报错，表已存在或者数据重复。
 
 ## 主键和外键
 
@@ -22,9 +24,7 @@
 
 一个作者可以写很多书，但一本书只有一个作者，所以外键放在 books 表那边。
 
-## 边界条件验证
-
-Q3 的 BETWEEN 20 AND 40 我特意跑了两遍确认。一开始以为呐喊 18 块刚好卡边界，后来看 SQL 是 BETWEEN，老师说 BETWEEN 是含边界的（等价于 >= 20 AND <= 40），所以 20 和 40 整的书会被选中。但我们数据里最便宜是 18，最贵 39.50，所以实际边界没刚好卡到。我单独插了一本 price=20 的测试书跑了下，确实被 BETWEEN 选中了，然后 ROLLBACK 删掉。
+价格用 DECIMAL(8,2)，因为钱不能有浮点误差。8 位数字里留 2 位小数，最大能存 999999.99，书价肯定够用。
 
 ## 预期结果
 
@@ -36,10 +36,18 @@ queries.sql：
 
 - Q1：球状闪电、白夜行（库存都是 0）
 - Q2：白夜行 39.50、解忧杂货店 35、球状闪电 32
-- Q3：6 本（18 块的呐喊不在 20~40 范围内）
+- Q3：7 本。活着 20.00 正好压在下边界上，被查出来了；呐喊 18 块在范围外，没有出现
 - Q4：8 行，书名+作者名+价格
 - Q5：三体库存 12→11，ROLLBACK 还原回 12
 - Q6：临时书插进去再删掉，最后 ROLLBACK
+
+## 边界条件验证
+
+Q3 的 BETWEEN 20 AND 40 是闭区间。数据里活着正好 20.00，压在下边界上，结果里有它；呐喊 18.00 在范围外，没有出现。Workbench 跑出来一共 7 行，和截图对得上。
+
+## AI 辅助使用说明
+
+写 SQL 和 README 的时候用 AI 查过语法、看过报错。所有语句都在 Workbench 里实际执行过，截图是运行结果，README 里的预期结果也照着结果核对过。
 
 ## 文件
 
@@ -50,3 +58,10 @@ lesson01/
   sql/queries.sql
   .gitignore
   screenshots/version.png
+  screenshots/tables.png
+  screenshots/authors.png
+  screenshots/books.png
+  screenshots/q1.png
+  screenshots/q2.png
+  screenshots/q3.png
+  screenshots/q4.png
