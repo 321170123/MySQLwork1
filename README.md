@@ -65,3 +65,5 @@ lesson01/
   screenshots/q2.png
   screenshots/q3.png
   screenshots/q4.png
+  screenshots/q5.png
+  screenshots/q6.png
