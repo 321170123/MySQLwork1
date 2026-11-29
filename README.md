@@ -14,7 +14,7 @@
 2. seed.sql —— 插数据
 3. queries.sql —— 跑查询
 
-schema.sql 和 seed.sql 只在空库上跑一次，重复跑会报错，表已存在或者数据重复。
+schema.sql 和 seed.sql 只在空库上跑一次。schema.sql 重复跑会报表已存在；seed.sql 重复跑会插入重复作者，后面的插入也会报错。
 
 ## 主键和外键
 
